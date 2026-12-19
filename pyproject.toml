@@ -1,0 +1,16 @@
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+ignore = [
+    "B008",   # FastAPI uses Depends(), File(), Form(), Query() in parameter defaults
+    "E501",   # Line lengths allowed for descriptive messages & prompts
+    "SIM105", # Explicit try/except/pass is fine for optional flush
+]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*.py" = ["E402"]
+"frontend/*.py" = ["E402"]
+"frontend/pages/*.py" = ["E402"]

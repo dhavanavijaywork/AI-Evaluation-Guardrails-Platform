@@ -1,0 +1,26 @@
+# TRUST-AI Core Dependencies
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+pydantic>=2.9.0
+pydantic-settings>=2.6.0
+sqlalchemy>=2.0.35
+python-multipart>=0.0.12
+python-dotenv>=1.0.1
+httpx>=0.27.2
+requests>=2.32.3
+
+# Frontend & Visualization
+streamlit>=1.40.0
+plotly>=5.24.0
+pandas>=2.2.3
+
+# AI & Evaluation Integrations (optional API keys; deterministic mode works offline)
+google-genai>=1.0.0
+# Optional third-party integrations (installed lazily / gracefully handled if absent)
+# deepeval>=1.4.0
+# langfuse>=2.50.0
+
+# Testing & Quality
+pytest>=8.3.3
+pytest-cov>=5.0.0
+ruff>=0.7.0

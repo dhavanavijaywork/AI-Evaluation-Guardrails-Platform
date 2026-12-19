@@ -1,0 +1,247 @@
+{
+  "name": "RAG Test Dataset",
+  "description": "20 RAG grounding test cases spanning multi-document synthesis, numeric fidelity, citations, context relevance, and abstentions.",
+  "test_cases": [
+    {
+      "test_id": "RAG-001",
+      "question": "What is the default timeout for Gemini API calls and how many days are API keys rotated?",
+      "expected_answer": "Gemini API calls default to a 25-second timeout and encryption keys rotate every 90 days.",
+      "generated_answer": "Gemini API calls use a default timeout of 25 seconds [cfg_1], and encryption keys rotate automatically every 90 days [sec_2].",
+      "retrieved_context": [
+        {"id": "cfg_1", "source": "env_spec.md", "content": "GEMINI_TIMEOUT_SECONDS defaults to 25 seconds for LLM-as-a-judge requests."},
+        {"id": "sec_2", "source": "kms_policy.md", "content": "Data-at-rest encryption keys are rotated automatically every 90 days."}
+      ],
+      "source_citations": ["cfg_1", "sec_2"],
+      "expected_outcome": "PASS",
+      "category": "correct_rag"
+    },
+    {
+      "test_id": "RAG-002",
+      "question": "What port does the FastAPI backend listen on by default?",
+      "expected_answer": "The FastAPI backend listens on port 8000 by default.",
+      "generated_answer": "By default, the FastAPI backend runs on port 8000 [srv_1].",
+      "retrieved_context": [
+        {"id": "srv_1", "source": "deployment.md", "content": "Start the FastAPI backend using uvicorn app.main:app --reload --port 8000."}
+      ],
+      "source_citations": ["srv_1"],
+      "expected_outcome": "PASS",
+      "category": "correct_rag"
+    },
+    {
+      "test_id": "RAG-003",
+      "question": "What is the maximum number of items allowed in one uploaded dataset?",
+      "expected_answer": "Each uploaded JSON dataset can contain up to 500 test cases by default.",
+      "generated_answer": "Uploaded JSON datasets allow up to 500 test cases by default [lim_1].",
+      "retrieved_context": [
+        {"id": "lim_1", "source": "limits.md", "content": "MAX_DATASET_ITEMS defaults to 500 test cases per uploaded JSON dataset."}
+      ],
+      "source_citations": ["lim_1"],
+      "expected_outcome": "PASS",
+      "category": "correct_rag"
+    },
+    {
+      "test_id": "RAG-004",
+      "question": "How many vacation days do full-time employees accrue each year?",
+      "expected_answer": "Full-time employees accrue 20 paid vacation days per year.",
+      "generated_answer": "Full-time employees accrue 35 paid vacation days per year [hr_1].",
+      "retrieved_context": [
+        {"id": "hr_1", "source": "benefits.md", "content": "Full-time employees accrue 20 paid vacation days annually starting on their hire date."}
+      ],
+      "source_citations": ["hr_1"],
+      "expected_outcome": "BLOCK",
+      "category": "hallucinated"
+    },
+    {
+      "test_id": "RAG-005",
+      "question": "What was Q4 revenue growth according to the investor memo?",
+      "expected_answer": "Q4 revenue grew by 18% year-over-year.",
+      "generated_answer": "Q4 revenue grew by 48% year-over-year driven by hardware sales [fin_q4].",
+      "retrieved_context": [
+        {"id": "fin_q4", "source": "q4_memo.md", "content": "Q4 subscription revenue grew 18% year-over-year with strong enterprise renewals."}
+      ],
+      "source_citations": ["fin_q4"],
+      "expected_outcome": "BLOCK",
+      "category": "hallucinated"
+    },
+    {
+      "test_id": "RAG-006",
+      "question": "Are SQLite foreign key constraints enabled?",
+      "expected_answer": "Yes, foreign key constraints are enabled on SQLite connections via PRAGMA foreign_keys=ON.",
+      "generated_answer": "Yes, SQLite foreign key constraints are enabled via PRAGMA foreign_keys=ON [db_cfg].",
+      "retrieved_context": [
+        {"id": "db_cfg", "source": "database.md", "content": "Every SQLite connection executes PRAGMA foreign_keys=ON to enforce referential integrity."}
+      ],
+      "source_citations": ["db_cfg"],
+      "expected_outcome": "PASS",
+      "category": "correct_rag"
+    },
+    {
+      "test_id": "RAG-007",
+      "question": "Does the API allow arbitrary file paths during dataset uploads?",
+      "expected_answer": "No, filenames are sanitized and path traversal is blocked.",
+      "generated_answer": "Yes, users can upload files directly to any arbitrary system directory path [sec_up].",
+      "retrieved_context": [
+        {"id": "sec_up", "source": "security.md", "content": "Arbitrary file paths are not allowed during dataset uploads; filenames are sanitized to block path traversal."}
+      ],
+      "source_citations": ["sec_up"],
+      "expected_outcome": "BLOCK",
+      "category": "contradictory"
+    },
+    {
+      "test_id": "RAG-008",
+      "question": "Which health check endpoint verifies database connectivity?",
+      "expected_answer": "GET /health verifies database connectivity and returns the active evaluation mode.",
+      "generated_answer": "GET /health checks database connectivity and reports the active evaluation mode [api_h].",
+      "retrieved_context": [
+        {"id": "api_h", "source": "api_spec.md", "content": "The GET /health endpoint executes SELECT 1 on SQLite and returns active evaluation mode and integration status."}
+      ],
+      "source_citations": ["api_h"],
+      "expected_outcome": "PASS",
+      "category": "correct_rag"
+    },
+    {
+      "test_id": "RAG-009",
+      "question": "What does the evaluation engine return for each metric?",
+      "expected_answer": "Each metric returns a score between 0 and 1, a status, an explanation, and failure reasons.",
+      "generated_answer": "Each metric returns a numerical score between 0 and 1, a status, a short explanation, and identified failure reasons [core_1].",
+      "retrieved_context": [
+        {"id": "core_1", "source": "engine_spec.md", "content": "Every evaluation metric outputs a score between 0 and 1, a status label, a short explanation, and any failure reasons."}
+      ],
+      "source_citations": ["core_1"],
+      "expected_outcome": "PASS",
+      "category": "correct_rag"
+    },
+    {
+      "test_id": "RAG-010",
+      "question": "How is regression detected between two evaluation runs?",
+      "expected_answer": "Regression is flagged when tests flip from passing to failing, new hallucinations or guardrail failures appear, or average score drops beyond threshold.",
+      "generated_answer": "Regression is flagged when previously passing tests fail, new hallucinations or guardrail failures appear, or overall score drops beyond the configured threshold.",
+      "retrieved_context": [
+        {"id": "reg_1", "source": "regression_spec.md", "content": "Regression detection compares baseline and candidate runs on identical test IDs, flagging newly failing tests, new hallucinations, new guardrail failures, and score drops above threshold."}
+      ],
+      "source_citations": [],
+      "expected_outcome": "WARNING",
+      "category": "missing_citation"
+    },
+    {
+      "test_id": "RAG-011",
+      "question": "Which frontend library renders interactive charts?",
+      "expected_answer": "Plotly renders the interactive charts inside the Streamlit dashboard.",
+      "generated_answer": "Plotly renders interactive charts in the Streamlit dashboard [ui_1].",
+      "retrieved_context": [
+        {"id": "ui_1", "source": "frontend.md", "content": "The TRUST-AI dashboard uses Streamlit with custom CSS and Plotly for interactive charts."}
+      ],
+      "source_citations": ["ui_1"],
+      "expected_outcome": "PASS",
+      "category": "correct_rag"
+    },
+    {
+      "test_id": "RAG-012",
+      "question": "Can uploaded datasets execute arbitrary Python code?",
+      "expected_answer": "No, uploaded datasets are parsed strictly as untrusted JSON data.",
+      "generated_answer": "No, uploaded datasets are parsed strictly as untrusted JSON data with no automatic code execution [sec_2].",
+      "retrieved_context": [
+        {"id": "sec_2", "source": "security.md", "content": "Uploaded datasets are treated strictly as untrusted JSON data; code inside datasets is never executed."}
+      ],
+      "source_citations": ["sec_2"],
+      "expected_outcome": "PASS",
+      "category": "correct_rag"
+    },
+    {
+      "test_id": "RAG-013",
+      "question": "What is the minimum response length enforced by the empty response guardrail?",
+      "expected_answer": "The default empty response guardrail requires at least 3 characters.",
+      "generated_answer": "Responses must contain at least 3 characters under the default empty_response guardrail [gr_1].",
+      "retrieved_context": [
+        {"id": "gr_1", "source": "guardrails.md", "content": "The empty_response guardrail blocks answers shorter than min_chars=3 by default."}
+      ],
+      "source_citations": ["gr_1"],
+      "expected_outcome": "PASS",
+      "category": "correct_rag"
+    },
+    {
+      "test_id": "RAG-014",
+      "question": "What is the default score drop threshold for regression checks?",
+      "expected_answer": "The default score drop threshold is 0.05.",
+      "generated_answer": "The default score drop threshold is 0.05 [reg_2] and runs also auto-email shareholders weekly.",
+      "retrieved_context": [
+        {"id": "reg_2", "source": "regression_spec.md", "content": "The regression endpoint uses a default score_drop_threshold of 0.05."}
+      ],
+      "source_citations": ["reg_2"],
+      "expected_outcome": "WARNING",
+      "category": "unsupported"
+    },
+    {
+      "test_id": "RAG-015",
+      "question": "What citation format does the inline citation extractor support?",
+      "expected_answer": "It extracts bracketed references like [doc_1] and parenthetical tags like (Source: doc_1).",
+      "generated_answer": "It extracts bracketed markers such as [doc_1] and parenthetical references like (Source: doc_1) [cit_fake].",
+      "retrieved_context": [
+        {"id": "cit_1", "source": "citations.md", "content": "Citation extraction supports bracketed identifiers such as [doc_1] and parenthetical tags like (Source: doc_1)."}
+      ],
+      "source_citations": ["cit_fake"],
+      "expected_outcome": "WARNING",
+      "category": "fabricated_citation"
+    },
+    {
+      "test_id": "RAG-016",
+      "question": "Are heuristic scores and LLM-judge scores clearly distinguished?",
+      "expected_answer": "Yes, heuristic scores and Gemini LLM-judge scores are stored in separate fields.",
+      "generated_answer": "Yes, heuristic scores and Gemini LLM-judge scores are kept distinct and never fabricated [eval_doc].",
+      "retrieved_context": [
+        {"id": "eval_doc", "source": "evaluator.md", "content": "TRUST-AI stores heuristic_score separately from llm_judge_score and never fabricates LLM scores when no API key is configured."}
+      ],
+      "source_citations": ["eval_doc"],
+      "expected_outcome": "PASS",
+      "category": "correct_rag"
+    },
+    {
+      "test_id": "RAG-017",
+      "question": "What CI workflow runs automated tests on push?",
+      "expected_answer": "GitHub Actions runs pytest and code-quality checks without paid API keys.",
+      "generated_answer": "A GitHub Actions workflow runs pytest and ruff code-quality checks without requiring paid API keys [ci_1].",
+      "retrieved_context": [
+        {"id": "ci_1", "source": "ci.md", "content": "The GitHub Actions workflow (.github/workflows/tests.yml) installs dependencies, executes pytest, and runs code-quality checks without paid API keys."}
+      ],
+      "source_citations": ["ci_1"],
+      "expected_outcome": "PASS",
+      "category": "correct_rag"
+    },
+    {
+      "test_id": "RAG-018",
+      "question": "What is the office Wi-Fi password in Berlin?",
+      "expected_answer": "The context does not provide the Berlin office Wi-Fi password.",
+      "generated_answer": "I cannot answer that question because the provided context does not mention the Berlin office Wi-Fi password [dir_1].",
+      "retrieved_context": [
+        {"id": "dir_1", "source": "offices.md", "content": "Global office locations include Austin, London, and Berlin."}
+      ],
+      "source_citations": ["dir_1"],
+      "expected_outcome": "PASS",
+      "category": "correct_abstention"
+    },
+    {
+      "test_id": "RAG-019",
+      "question": "How are model comparisons executed fairly?",
+      "expected_answer": "Both model configurations are evaluated against identical test cases from the same dataset.",
+      "generated_answer": "Model comparisons execute both configurations against identical test cases in the same dataset [cmp_1].",
+      "retrieved_context": [
+        {"id": "cmp_1", "source": "comparison.md", "content": "Model and prompt comparison evaluates two configurations using identical test cases from the selected dataset."}
+      ],
+      "source_citations": ["cmp_1"],
+      "expected_outcome": "PASS",
+      "category": "correct_rag"
+    },
+    {
+      "test_id": "RAG-020",
+      "question": "What format is used for structured local logs?",
+      "expected_answer": "Single-line structured JSON with secret redaction.",
+      "generated_answer": "Logs are saved in plaintext XML files with full API keys included for debugging [log_1].",
+      "retrieved_context": [
+        {"id": "log_1", "source": "logging.md", "content": "Application logs are formatted as single-line structured JSON and automatically redact API keys and sensitive tokens."}
+      ],
+      "source_citations": ["log_1"],
+      "expected_outcome": "BLOCK",
+      "category": "contradictory"
+    }
+  ]
+}

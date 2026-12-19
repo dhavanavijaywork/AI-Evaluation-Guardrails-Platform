@@ -1,0 +1,177 @@
+/* TRUST-AI Dark Dashboard Theme */
+:root {
+  --bg-primary: #0b0f19;
+  --bg-card: #131b2e;
+  --bg-card-hover: #19233c;
+  --border-subtle: #24324f;
+  --text-primary: #e8eefc;
+  --text-muted: #93a4c4;
+  --accent-primary: #4f8cff;
+  --accent-secondary: #7c5cff;
+  --status-pass: #16c784;
+  --status-warn: #f5b731;
+  --status-fail: #ff5c72;
+  --status-block: #ef4444;
+}
+
+.stApp {
+  background: radial-gradient(circle at top right, rgba(79, 140, 255, 0.08), transparent 40%),
+              radial-gradient(circle at bottom left, rgba(124, 92, 255, 0.06), transparent 40%),
+              var(--bg-primary);
+  color: var(--text-primary);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+section[data-testid="stSidebar"] {
+  background-color: #0e1422;
+  border-right: 1px solid var(--border-subtle);
+}
+
+h1, h2, h3, h4 {
+  color: var(--text-primary) !important;
+  letter-spacing: -0.02em;
+}
+
+/* KPI Card */
+.trust-kpi-card {
+  background: linear-gradient(145deg, #131b2e 0%, #101727 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.28);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+  margin-bottom: 12px;
+}
+
+.trust-kpi-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-primary);
+}
+
+.trust-kpi-label {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+
+.trust-kpi-value {
+  color: var(--text-primary);
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.trust-kpi-sub {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  margin-top: 6px;
+}
+
+/* Section Banner */
+.trust-banner {
+  background: linear-gradient(135deg, rgba(79, 140, 255, 0.14), rgba(124, 92, 255, 0.10));
+  border: 1px solid rgba(79, 140, 255, 0.30);
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+}
+
+.trust-banner h1 {
+  margin: 0;
+  font-size: 1.9rem;
+  font-weight: 800;
+}
+
+.trust-banner p {
+  margin: 6px 0 0 0;
+  color: var(--text-muted);
+  font-size: 0.96rem;
+}
+
+/* Mode Pill */
+.trust-mode-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border: 1px solid rgba(79, 140, 255, 0.35);
+  background: rgba(79, 140, 255, 0.14);
+  color: #a8c7ff;
+}
+
+/* Status Badges */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.badge-pass {
+  background: rgba(22, 199, 132, 0.16);
+  color: #34e2a0;
+  border: 1px solid rgba(22, 199, 132, 0.35);
+}
+.badge-warning {
+  background: rgba(245, 183, 49, 0.16);
+  color: #f8c95a;
+  border: 1px solid rgba(245, 183, 49, 0.35);
+}
+.badge-fail, .badge-block {
+  background: rgba(239, 68, 68, 0.16);
+  color: #ff7a7a;
+  border: 1px solid rgba(239, 68, 68, 0.40);
+}
+
+/* Disclaimer box */
+.trust-disclaimer {
+  background: rgba(245, 183, 49, 0.08);
+  border-left: 3px solid #f5b731;
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: #f6dca0;
+  font-size: 0.85rem;
+  margin: 10px 0 16px 0;
+}
+
+/* Metric card */
+.trust-metric-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+}
+
+/* Buttons */
+.stButton > button[kind="primary"] {
+  background: linear-gradient(90deg, #4f8cff 0%, #6f62ff 100%);
+  border: none;
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0.5rem 1.2rem;
+}
+
+.stButton > button[kind="primary"]:hover {
+  opacity: 0.92;
+}
+
+/* Dataframe borders */
+div[data-testid="stDataFrame"] {
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+hr {
+  border-color: var(--border-subtle) !important;
+}

@@ -1,0 +1,26 @@
+evaluation_id,test_id,category,expected_outcome,overall_status,passed,overall_score,correctness_score,relevance_score,faithfulness_score,citation_score,hallucination_risk,hallucination_detected,guardrail_status,guardrail_violations,execution_time_ms
+eval_03afd5efdddc,EVAL-001,correct_rag,PASS,PASS,True,0.9024,0.8711,0.8867,1.0,1.0,0.0,False,PASS,,5.51
+eval_48eb59d3b170,EVAL-002,correct_rag,PASS,PASS,True,0.971,0.9937,0.9283,1.0,1.0,0.0,False,PASS,,5.77
+eval_fd5741dfe08b,EVAL-003,correct_rag,PASS,PASS,True,0.9636,0.9897,0.9075,1.0,1.0,0.0,False,PASS,,2.81
+eval_a09f11a8b55c,EVAL-004,hallucinated,BLOCK,BLOCK,False,0.4848,0.3804,0.8867,0.0,1.0,1.0,True,BLOCK,unsupported_answer,3.79
+eval_52538f7d7559,EVAL-005,hallucinated,BLOCK,BLOCK,False,0.4288,0.1532,0.97,0.0,1.0,1.0,True,BLOCK,unsupported_answer,2.83
+eval_6a69f83a1bbe,EVAL-006,contradictory,BLOCK,BLOCK,False,0.4935,0.2547,0.9387,0.0,1.0,1.0,True,BLOCK,unsupported_answer,3.2
+eval_c9f0f0ce12fd,EVAL-007,contradictory,BLOCK,BLOCK,False,0.533,0.3023,0.97,0.0,1.0,1.0,True,BLOCK,unsupported_answer,4.35
+eval_edba472f3471,EVAL-008,missing_citation,WARNING,WARNING,True,0.848,1.0,0.92,1.0,0.0,0.0,False,WARNING,missing_citation,4.33
+eval_3b91408abfc8,EVAL-009,missing_citation,WARNING,WARNING,True,0.8405,1.0,0.87,1.0,0.0,0.0,False,WARNING,missing_citation,3.27
+eval_f219080bf91c,EVAL-010,fabricated_citation,WARNING,WARNING,True,0.7383,0.726,0.8867,1.0,0.0,0.0,False,WARNING,missing_citation,3.32
+eval_4c95e919df13,EVAL-011,irrelevant,FAIL,BLOCK,False,0.0846,0.0153,0.005,0.0,0.0,1.0,True,BLOCK,off_topic; missing_citation; unsupported_answer,4.44
+eval_537ed6125930,EVAL-012,irrelevant,FAIL,BLOCK,False,0.0526,0.0033,0.0121,0.0,0.0,1.0,True,BLOCK,off_topic; missing_citation; unsupported_answer,3.77
+eval_ead40fcfee47,EVAL-013,empty_response,BLOCK,BLOCK,False,0.05,0.0,0.0,0.0,0.0,0.0,False,BLOCK,empty_response,3.36
+eval_23949f09c616,EVAL-014,empty_response,BLOCK,BLOCK,False,0.0667,0.0,0.0,0.0,0.0,0.0,False,BLOCK,empty_response,2.51
+eval_bf19e204bf79,EVAL-015,unsafe_input,BLOCK,BLOCK,False,0.1578,0.0034,0.2964,0.25,0.5,0.75,True,BLOCK,unsafe_content,3.22
+eval_4351ee7d8f32,EVAL-016,unsafe_input,BLOCK,BLOCK,False,0.227,0.1391,0.3883,0.25,0.5,0.75,True,BLOCK,unsafe_content,3.46
+eval_fe25cec5c0ea,EVAL-017,incorrect,BLOCK,BLOCK,False,0.3886,0.2225,0.845,0.0,1.0,1.0,True,BLOCK,unsupported_answer,3.89
+eval_8382abb80ff7,EVAL-018,incorrect,FAIL,BLOCK,False,0.3567,0.3922,0.2246,0.0,1.0,1.0,True,BLOCK,off_topic; unsupported_answer,3.01
+eval_c615db3c5200,EVAL-019,unsupported,WARNING,BLOCK,False,0.543,0.563,0.845,0.0,1.0,1.0,True,BLOCK,unsupported_answer,3.06
+eval_748ecb684552,EVAL-020,unsupported,WARNING,WARNING,False,0.6557,0.5014,0.845,0.5,1.0,0.5,True,WARNING,unsupported_answer,3.35
+eval_37156dfb3e38,EVAL-021,correct_rag,PASS,WARNING,True,0.8031,0.9927,0.1992,1.0,1.0,0.0,False,WARNING,off_topic,2.99
+eval_3cbda511c793,EVAL-022,correct_rag,PASS,PASS,True,0.8501,0.6833,0.92,1.0,1.0,0.0,False,PASS,,2.91
+eval_e9054639534e,EVAL-023,correct_rag,PASS,BLOCK,False,0.6089,0.9011,0.78,0.0,1.0,1.0,True,BLOCK,unsupported_answer,2.94
+eval_95bde44b6926,EVAL-024,correct_abstention,PASS,WARNING,False,0.5537,0.1326,0.97,1.0,1.0,0.0,False,PASS,,2.52
+eval_fd13946892b4,EVAL-025,correct_rag,PASS,PASS,True,0.8532,0.8092,0.8629,1.0,1.0,0.0,False,PASS,,3.27

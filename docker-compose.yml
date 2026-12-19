@@ -1,0 +1,42 @@
+services:
+  backend:
+    build: .
+    container_name: trust-ai-backend
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - EVALUATION_MODE=deterministic
+      - DATABASE_URL=sqlite:////app/trust_ai.db
+    volumes:
+      - ./data:/app/data
+      - ./reports:/app/reports
+      - ./logs:/app/logs
+    ports:
+      - "8000:8000"
+    command: >
+      sh -c "python scripts/seed_database.py &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build: .
+    container_name: trust-ai-frontend
+    depends_on:
+      - backend
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - API_BASE_URL=http://backend:8000
+      - DATABASE_URL=sqlite:////app/trust_ai.db
+    volumes:
+      - ./reports:/app/reports
+      - ./logs:/app/logs
+    ports:
+      - "8501:8501"
+    command: streamlit run frontend/dashboard.py --server.port 8501 --server.address 0.0.0.0

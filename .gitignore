@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+ENV/
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+.mypy_cache/
+
+# Environment & Secrets
+.env
+*.env.local
+
+# Database & Local Artifacts
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+logs/
+*.log
+reports/*.json
+reports/*.csv
+!reports/sample_evaluation_report.json
+!reports/sample_evaluation_report.csv
+!reports/.gitkeep
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
